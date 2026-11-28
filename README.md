@@ -13,6 +13,9 @@ FinTrac is a website-first personal finance management platform intended to help
 ## Documentation
 See [docs/README.md](docs/README.md) for the documentation index.
 
+# FinTrac assets
+Visual screen references are in `assets/screens/`. See [`assets/README.md`](assets/README.md) for the screen index and implementation notes.
+
 ## Project principles
 1. Keep product requirements separate from implementation decisions.
 2. Record important decisions and their approval status.
