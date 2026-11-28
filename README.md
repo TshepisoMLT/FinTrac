@@ -1,0 +1,35 @@
+# FinTrac
+
+FinTrac is a website-first personal finance management platform intended to help people understand where their money goes by organising transactions, bank accounts, budgets, savings goals, and financial reports.
+
+> **Status:** Product discovery and documentation. Requirements captured so far are proposed and have not received formal feature-by-feature approval. Implementation has not started.
+
+## Product direction
+- Initial market context: South Africa
+- Initial currency: South African rand (ZAR)
+- Initial platform: responsive website
+- Primary problem: people lose track of spending and struggle to understand bank statements and their overall financial position.
+
+## Documentation
+See [docs/README.md](docs/README.md) for the documentation index.
+
+## Project principles
+1. Keep product requirements separate from implementation decisions.
+2. Record important decisions and their approval status.
+3. Treat financial data as highly sensitive.
+4. Never commit real bank statements, credentials, API keys, access tokens, or other secrets.
+5. Update documentation when an agreed decision changes.
+6. Revisit mobile-specific assumptions for the website platform before implementation.
+
+## Current status
+
+| Area | Status |
+|---|---|
+| Product discovery | Initial discovery captured |
+| Feature specifications | Draft / proposed |
+| Formal feature approval | Pending |
+| Website technology stack | Not selected |
+| Architecture and database | Not designed |
+| Implementation and testing | Not started |
+
+No open-source licence has been selected. Until one is added, all rights are reserved by the repository owner.
