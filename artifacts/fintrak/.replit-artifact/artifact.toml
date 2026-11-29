@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "FinTrac"
+description = "A responsive personal-finance app for South African users to record transactions, understand spending, and manage monthly budgets."
+version = "1.0.0"
+id = "artifacts/fintrak"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25945
+
+[services.development]
+run = "pnpm --filter @workspace/fintrak run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/fintrak", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/fintrak/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25945"
+BASE_PATH = "/"

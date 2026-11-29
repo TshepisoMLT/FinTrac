@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 54" fill="none">
+  <path d="M24 3 47 16v14L24 17 2 30V16L24 3Z" fill="#152A43"/>
+  <path d="m24 20 18 11v12L24 32 6 43V31l18-11Z" fill="#10A866"/>
+  <path d="m24 35 12 7v10l-12-7-12 7V42l12-7Z" fill="#152A43"/>
+  <text x="61" y="39" font-family="Manrope,DM Sans,sans-serif" font-size="34" font-weight="800" letter-spacing="-1.5" fill="#152A43">Fin</text>
+  <text x="121" y="39" font-family="Manrope,DM Sans,sans-serif" font-size="34" font-weight="800" letter-spacing="-1.5" fill="#10834F">Trac</text>
+</svg>

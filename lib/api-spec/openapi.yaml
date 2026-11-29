@@ -1,0 +1,374 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: FinTrac personal-finance API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: dashboard
+    description: Financial overview
+  - name: categories
+    description: Transaction categories
+  - name: transactions
+    description: Personal transactions
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get the authenticated user's financial overview
+      responses:
+        "200":
+          description: Dashboard totals, trends, and recent activity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+        "401":
+          description: Authentication required
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [categories]
+      summary: List available transaction categories
+      responses:
+        "200":
+          description: Categories available to the authenticated user
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+        "401":
+          description: Authentication required
+  /transactions:
+    get:
+      operationId: listTransactions
+      tags: [transactions]
+      summary: Search and filter transactions
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: search
+          in: query
+          schema:
+            type: string
+            maxLength: 120
+        - name: type
+          in: query
+          schema:
+            $ref: "#/components/schemas/TransactionType"
+        - name: categoryId
+          in: query
+          schema:
+            type: string
+        - name: from
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: minAmount
+          in: query
+          schema:
+            type: number
+            minimum: 0
+        - name: maxAmount
+          in: query
+          schema:
+            type: number
+            minimum: 0
+      responses:
+        "200":
+          description: A page of matching transactions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransactionsPage"
+        "401":
+          description: Authentication required
+    post:
+      operationId: createTransaction
+      tags: [transactions]
+      summary: Create a transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactionInput"
+      responses:
+        "201":
+          description: Created transaction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transaction"
+        "400":
+          description: Invalid transaction
+        "401":
+          description: Authentication required
+  /transactions/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    patch:
+      operationId: updateTransaction
+      tags: [transactions]
+      summary: Update a transaction owned by the authenticated user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactionUpdate"
+      responses:
+        "200":
+          description: Updated transaction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transaction"
+        "400":
+          description: Invalid transaction
+        "401":
+          description: Authentication required
+        "404":
+          description: Transaction not found
+    delete:
+      operationId: deleteTransaction
+      tags: [transactions]
+      summary: Soft-delete a transaction owned by the authenticated user
+      responses:
+        "204":
+          description: Transaction moved to deleted state
+        "401":
+          description: Authentication required
+        "404":
+          description: Transaction not found
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    TransactionType:
+      type: string
+      enum: [income, expense]
+    Category:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          $ref: "#/components/schemas/TransactionType"
+      required: [id, name, type]
+    Transaction:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        description:
+          type: string
+        amount:
+          type: number
+          minimum: 0
+        type:
+          $ref: "#/components/schemas/TransactionType"
+        categoryId:
+          type: string
+        categoryName:
+          type: string
+        transactionDate:
+          type: string
+          format: date
+        merchant:
+          type: [string, "null"]
+        notes:
+          type: [string, "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - description
+        - amount
+        - type
+        - categoryId
+        - categoryName
+        - transactionDate
+        - merchant
+        - notes
+        - createdAt
+        - updatedAt
+    TransactionInput:
+      type: object
+      properties:
+        description:
+          type: string
+          minLength: 1
+          maxLength: 120
+        amount:
+          type: number
+          exclusiveMinimum: 0
+        type:
+          $ref: "#/components/schemas/TransactionType"
+        categoryId:
+          type: string
+          minLength: 1
+        transactionDate:
+          type: string
+          format: date
+        merchant:
+          type: [string, "null"]
+          maxLength: 120
+        notes:
+          type: [string, "null"]
+          maxLength: 500
+      required: [description, amount, type, categoryId, transactionDate]
+    TransactionUpdate:
+      type: object
+      properties:
+        description:
+          type: string
+          minLength: 1
+          maxLength: 120
+        amount:
+          type: number
+          exclusiveMinimum: 0
+        type:
+          $ref: "#/components/schemas/TransactionType"
+        categoryId:
+          type: string
+          minLength: 1
+        transactionDate:
+          type: string
+          format: date
+        merchant:
+          type: [string, "null"]
+          maxLength: 120
+        notes:
+          type: [string, "null"]
+          maxLength: 500
+      minProperties: 1
+    TransactionsPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Transaction"
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        total:
+          type: integer
+        totalPages:
+          type: integer
+      required: [items, page, pageSize, total, totalPages]
+    SpendingPeriod:
+      type: object
+      properties:
+        month:
+          type: string
+        income:
+          type: number
+        expenses:
+          type: number
+      required: [month, income, expenses]
+    CategorySpending:
+      type: object
+      properties:
+        categoryId:
+          type: string
+        categoryName:
+          type: string
+        amount:
+          type: number
+        share:
+          type: number
+      required: [categoryId, categoryName, amount, share]
+    DashboardSummary:
+      type: object
+      properties:
+        periodStart:
+          type: string
+          format: date
+        periodEnd:
+          type: string
+          format: date
+        totalIncome:
+          type: number
+        totalExpenses:
+          type: number
+        netCashflow:
+          type: number
+        spendingPeriods:
+          type: array
+          items:
+            $ref: "#/components/schemas/SpendingPeriod"
+        categorySpending:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategorySpending"
+        recentTransactions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Transaction"
+      required:
+        - periodStart
+        - periodEnd
+        - totalIncome
+        - totalExpenses
+        - netCashflow
+        - spendingPeriods
+        - categorySpending
+        - recentTransactions
