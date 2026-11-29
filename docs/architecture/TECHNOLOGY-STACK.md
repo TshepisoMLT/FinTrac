@@ -1,6 +1,8 @@
 # Technology stack
 
-**Status: Not selected.**
+**Status: Not approved.**
+
+A proposed MVP stack is now written in [TECHNICAL-ARCHITECTURE.md](TECHNICAL-ARCHITECTURE.md): Next.js, React, TypeScript, Supabase PostgreSQL, Clerk, and Vercel. That proposal is not an approved decision. Do not install or commit a framework until the product owner approves it.
 
 The product direction is a responsive website. The stack must be chosen after comparing maintainability, security, developer experience, hosting, integration support, and cost.
 
@@ -13,7 +15,7 @@ The product direction is a responsive website. The stack must be chosen after co
 - File/object storage.
 - Background jobs and scheduler.
 - Email and browser-notification services.
-- Bank-data integration provider.
+- Bank-data integration provider. See [../planning/SA-BANKING-APIS.md](../planning/SA-BANKING-APIS.md). Bank sync is out of the MVP draft.
 - Encryption and key management.
 - Testing framework and quality tooling.
 - Hosting, deployment, CI/CD, monitoring, and error tracking.

@@ -2,6 +2,8 @@
 
 **Status: Placeholder. No architecture has been selected or approved.**
 
+A proposed MVP shape is in [TECHNICAL-ARCHITECTURE.md](TECHNICAL-ARCHITECTURE.md): a modular Next.js application on Vercel, Clerk for identity, and Supabase PostgreSQL. It is not approved.
+
 ## Product constraints to carry into architecture discovery
 - Responsive website is the initial platform.
 - ZAR-only initial product.
@@ -9,6 +11,7 @@
 - Transaction capture includes manual entry, statement parsing, and potential third-party bank connectivity.
 - Imported/synchronised transactions require review and confirmation.
 - Auditability, deduplication, backup, export, and deletion lifecycle are important.
+- The working MVP draft defers bank sync, PDF import, transfers, refunds, and duplicate detection. See [../product/MVP-SPECIFICATION.md](../product/MVP-SPECIFICATION.md) and [../planning/SA-BANKING-APIS.md](../planning/SA-BANKING-APIS.md).
 
 ## Architecture decisions required
 - Frontend framework and rendering strategy.

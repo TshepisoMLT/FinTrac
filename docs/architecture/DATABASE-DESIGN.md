@@ -2,6 +2,8 @@
 
 **Status: Placeholder. No schema or database technology has been approved.**
 
+A narrower MVP table proposal is in [DATABASE-SCHEMA.md](DATABASE-SCHEMA.md). It is not a migration and does not replace this domain checklist.
+
 ## Likely domain areas for design
 The final data model should evaluate entities for:
 - Users, authentication factors, sessions, trusted devices, and recovery.
@@ -29,4 +31,4 @@ The final data model should evaluate entities for:
 - Define retention and deletion markers so restored backups cannot resurrect permanently deleted accounts.
 
 ## Not yet decided
-Database vendor, relational/document model, exact entities, field types, indexes, partitioning, tenant isolation, encryption boundaries, and migration tooling.
+Database vendor, relational/document model, exact entities, field types, indexes, partitioning, tenant isolation, encryption boundaries, and migration tooling. The MVP proposal suggests Supabase PostgreSQL and `NUMERIC` money columns, pending approval.

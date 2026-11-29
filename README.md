@@ -13,6 +13,11 @@ FinTrac is a website-first personal finance management platform intended to help
 ## Documentation
 See [docs/README.md](docs/README.md) for the documentation index.
 
+## Working MVP draft
+A narrower first-release proposal is in [docs/product/MVP-SPECIFICATION.md](docs/product/MVP-SPECIFICATION.md). It does not replace the discovery documents and is not approved.
+
+South African bank-data options are reviewed in [docs/planning/SA-BANKING-APIS.md](docs/planning/SA-BANKING-APIS.md). Automatic bank connections stay out of the MVP.
+
 # FinTrac assets
 Visual screen references are in `assets/screens/`. See [`assets/README.md`](assets/README.md) for the screen index and implementation notes.
 
@@ -31,8 +36,10 @@ Visual screen references are in `assets/screens/`. See [`assets/README.md`](asse
 | Product discovery | Initial discovery captured |
 | Feature specifications | Draft / proposed |
 | Formal feature approval | Pending |
-| Website technology stack | Not selected |
-| Architecture and database | Not designed |
+| Working MVP draft | Proposed in `docs/product/MVP-SPECIFICATION.md`; not approved |
+| Website technology stack | Proposed in `docs/architecture/TECHNICAL-ARCHITECTURE.md`; not approved |
+| Architecture and database | MVP proposal drafted; not approved |
+| Bank connectivity | Reviewed in `docs/planning/SA-BANKING-APIS.md`; provider not selected; out of MVP |
 | Implementation and testing | Not started |
 
 No open-source licence has been selected. Until one is added, all rights are reserved by the repository owner.

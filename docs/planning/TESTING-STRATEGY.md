@@ -2,6 +2,8 @@
 
 **Status: Draft. Tooling and coverage targets are not selected.**
 
+MVP test cases are listed in [TESTING-PLAN.md](TESTING-PLAN.md). This file remains the broader strategy.
+
 ## Test layers
 - Unit tests for money calculations, transaction classification, budget calculations, savings progress, scheduling rules, and encryption metadata handling.
 - Integration tests for persistence, authentication, imports, bank-provider boundaries, notifications, report generation, and background jobs.
